@@ -1,27 +1,48 @@
 import java.util.ArrayList;
-public class TodoList {
-    ArrayList<Task> tasks;
-    TodoList(){
-        tasks = new ArrayList<>();
+import java.util.List;
 
+public class TodoList {
+    private final ArrayList<Task> tasks = new ArrayList<>();
+
+    Task addTask(String title) {
+        Task task = new Task(title);
+        tasks.add(task);
+        return task;
     }
-    
-    void addTask(String title){
-        tasks.add(new Task(title));
+
+    // ÖNEMLİ: Eskiden tasks.remove(id) çağrılıyordu. Bu, ID'yi değil
+    // listedeki SIRAYI (index, 0'dan başlar) siler. Bir görev silinince
+    // diğerlerinin sırası kayar ve yanlış görev silinir; olmayan bir sayı
+    // girilince IndexOutOfBoundsException ile program çöker.
+    // Artık görevi ID'sine göre arıyoruz ve bulunamazsa false dönüyoruz.
+    boolean removeTask(int id) {
+        Task task = findById(id);
+        if (task == null) return false;
+        tasks.remove(task); // nesneyi sil (index'i değil)
+        return true;
     }
-    void removeTask(int id){
-        tasks.remove(id);
+
+    boolean markDone(int id) {
+        Task task = findById(id);
+        if (task == null) return false;
+        task.markDone();
+        return true;
     }
-    void markDone(int id){
-        tasks.get(id).done = true;
-    }
-    void listAll() {
+
+    // Bulamazsa null döner; ekrana yazmak App'in işi (sorumlulukları ayır).
+    Task findById(int id) {
         for (Task task : tasks) {
-            task.getter();
+            if (task.getId() == id) return task;
         }
+        return null;
     }
-    void findById(int id){
-        System.out.println(tasks.get(id));
+
+    // Dışarıya listenin değiştirilemez bir kopyasını ver.
+    List<Task> getTasks() {
+        return List.copyOf(tasks);
     }
-    
+
+    int size() {
+        return tasks.size();
+    }
 }
