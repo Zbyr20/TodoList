@@ -1,0 +1,4 @@
+# Derlenmiş Java dosyaları (kaynak koddan her zaman yeniden üretilir)
+bin/
+out/
+*.class
